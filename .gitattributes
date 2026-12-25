@@ -1,0 +1,3 @@
+# Mã nguồn luôn lưu bằng LF để Xcode trên máy Mac và máy Windows cùng đọc như nhau.
+* text=auto eol=lf
+*.png binary
