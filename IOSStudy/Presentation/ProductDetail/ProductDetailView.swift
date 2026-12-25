@@ -24,7 +24,7 @@ struct ProductDetailView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle(productTitle)
+        .navigationTitle(viewModel.productTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) { favoriteButton }
@@ -32,8 +32,6 @@ struct ProductDetailView: View {
         .task { await viewModel.loadIfNeeded() }
         .onReturnFromBackground { await viewModel.refreshIfStale() }
     }
-
-    private var productTitle: String { viewModel.state.value?.product.title ?? "" }
 
     private var favoriteButton: some View {
         Button {
@@ -50,7 +48,7 @@ struct ProductDetailView: View {
         }
         .tint(.pink)
         .disabled(!viewModel.canChangeFavorite)
-        .removeFavoriteConfirmation(productTitle: productTitle, isPresented: $isConfirmingRemoval) {
+        .removeFavoriteConfirmation(productTitle: viewModel.productTitle, isPresented: $isConfirmingRemoval) {
             await viewModel.removeFromFavorites()
         }
     }
@@ -72,7 +70,8 @@ struct ProductDetailView: View {
                     }
                     DetailSection("Information") {
                         LabeledContent("Category", value: detail.product.categoryName)
-                        LabeledContent("Quantity in Stock", value: detail.stock, format: .number)
+                        // Xcode 16 coi tiêu đề của LabeledContent(_:value:format:) là chuỗi thường nên không dịch.
+                        LabeledContent("Quantity in Stock", value: detail.stock.formatted())
                         LabeledContent("Shipping", value: detail.shipping)
                         LabeledContent("Warranty", value: detail.warranty)
                         LabeledContent("Returns", value: detail.returnPolicy)

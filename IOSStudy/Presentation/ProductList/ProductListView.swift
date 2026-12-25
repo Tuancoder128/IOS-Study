@@ -15,7 +15,7 @@ struct ProductListView: View {
             // `.task` chạy lại, và lúc lỗi vẫn kéo xuống để tải lại được.
             List {
                 ForEach(viewModel.products) { product in
-                    NavigationLink(value: ProductRoute(id: product.id)) {
+                    NavigationLink(value: ProductRoute(product)) {
                         ProductRow(product: product, isFavorite: viewModel.isFavorite(product))
                     }
                 }
@@ -49,6 +49,8 @@ struct ProductListView: View {
             placement: .navigationBarDrawer(displayMode: .always),
             prompt: "Search products"
         )
+        // Mặc định iOS ẩn các nút trên thanh tiêu đề khi đang tìm; giữ lại để sắp xếp được cả kết quả tìm kiếm.
+        .searchPresentationToolbarBehavior(.avoidHidingContent)
         .sheet(isPresented: $isShowingSort) {
             SortSheet(sort: viewModel.sort) { viewModel.apply($0) }
         }

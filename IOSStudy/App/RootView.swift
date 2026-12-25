@@ -36,7 +36,7 @@ struct RootView: View {
     }
 
     private func productDetail(_ route: ProductRoute) -> some View {
-        ProductDetailView(viewModel: container.makeProductDetailViewModel(productID: route.id))
+        ProductDetailView(viewModel: container.makeProductDetailViewModel(for: route))
     }
 
     private func restoreNavigation() {

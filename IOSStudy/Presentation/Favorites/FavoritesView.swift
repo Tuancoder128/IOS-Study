@@ -42,7 +42,7 @@ private struct FavoriteRow: View {
     @State private var isConfirmingRemoval = false
 
     var body: some View {
-        NavigationLink(value: ProductRoute(id: favorite.id)) {
+        NavigationLink(value: ProductRoute(favorite.product)) {
             ProductRow(product: favorite.product)
         }
         .swipeActions {

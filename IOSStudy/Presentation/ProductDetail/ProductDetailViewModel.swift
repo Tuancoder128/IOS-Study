@@ -4,6 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class ProductDetailViewModel {
+    let productTitle: String
     private(set) var state: ViewState<ProductDetail> = .loading
     @ObservationIgnored private var loadedAt: Date?
 
@@ -11,8 +12,14 @@ final class ProductDetailViewModel {
     private let fetchDetail: FetchProductDetailUseCase
     private let favorites: FavoritesStore
 
-    init(productID: Product.ID, fetchDetail: FetchProductDetailUseCase, favorites: FavoritesStore) {
+    init(
+        productID: Product.ID,
+        productTitle: String,
+        fetchDetail: FetchProductDetailUseCase,
+        favorites: FavoritesStore
+    ) {
         self.productID = productID
+        self.productTitle = productTitle
         self.fetchDetail = fetchDetail
         self.favorites = favorites
     }

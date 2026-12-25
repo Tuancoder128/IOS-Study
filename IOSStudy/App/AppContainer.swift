@@ -31,9 +31,10 @@ final class AppContainer {
         )
     }
 
-    func makeProductDetailViewModel(productID: Product.ID) -> ProductDetailViewModel {
+    func makeProductDetailViewModel(for route: ProductRoute) -> ProductDetailViewModel {
         ProductDetailViewModel(
-            productID: productID,
+            productID: route.id,
+            productTitle: route.title,
             fetchDetail: FetchProductDetailUseCase(repository: productRepository),
             favorites: favorites
         )
